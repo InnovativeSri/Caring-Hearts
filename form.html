@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Updates</title>
+<link rel="icon" type="image/png" sizes="48x48" href="img1-removebg-preview.png">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Georgia', serif;
+    background:#F7F6FB;
+    color:#2B2B33;
+  }
+
+  
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 40px;
+    background:rgb(159,159,239);
+    border-radius:0 0 40px 40px;
+    box-shadow:0 8px 20px rgba(17,17,17,0.15);
+  }
+  .topbar .brand{ display:flex; flex-direction:column; }
+  .topbar .brand span.name{ font-family: Arial, sans-serif; font-weight:700; font-size:20px; color:#1a1a1a; }
+  .topbar .brand span.tag{ font-style:italic; font-size:12px; color:#28282f; }
+  .topbar a.back{
+    text-decoration:none; background:#fff; color:#2B2B33;
+    padding:9px 18px; border-radius:20px; font-family:Arial, sans-serif;
+    font-size:13px; font-weight:700;
+  }
+
+  
+  .updates-hero{ text-align:center; padding:44px 20px 10px; }
+  .updates-hero h1{ font-size:32px; color:#0A1628; }
+  .updates-hero p{ color:#6B6B78; margin-top:8px; font-size:15px; }
+
+ 
+  .mode-toggle{
+    display:flex; justify-content:center; gap:10px; margin:28px auto 6px;
+  }
+  .mode-toggle button{
+    font-family:Arial, sans-serif; font-weight:700; font-size:14px;
+    padding:11px 26px; border-radius:30px; border:2px solid rgb(159,159,239);
+    background:#fff; color:#2B2B33; cursor:pointer; transition:.2s;
+  }
+  .mode-toggle button.active{ background:rgb(159,159,239); color:#0A1628; }
+  .mode-toggle button:hover{ background:#e9e8ff; }
+
+  .wrap{ max-width:1000px; margin:0 auto; padding:30px 20px 70px; }
+  .panel{ display:none; }
+  .panel.active{ display:block; animation:fadeIn .35s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+ 
+  .profile-card{
+    display:flex; align-items:center; gap:22px;
+    background:#fff; border-radius:18px; padding:26px 30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.06); margin-bottom:30px;
+  }
+  .profile-photo{
+    width:78px; height:78px; border-radius:50%;
+    background:rgb(159,159,239); color:#0A1628;
+    display:flex; align-items:center; justify-content:center;
+    font-size:28px; font-weight:700; font-family:Arial, sans-serif; flex-shrink:0;
+  }
+  .profile-info h2{ font-size:22px; color:#0A1628; }
+  .profile-info p{ color:#6B6B78; font-size:14px; margin-top:4px; font-family:Arial, sans-serif; }
+  .profile-info .badge{
+    display:inline-block; margin-top:8px; background:#EAF6EF; color:#2F8F5B;
+    font-family:Arial, sans-serif; font-size:12px; font-weight:700;
+    padding:4px 12px; border-radius:20px;
+  }
+
+ 
+  .metric-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:34px;
+  }
+  .metric-card{
+    background:#fff; border-radius:14px; padding:18px 16px;
+    text-align:center; box-shadow:0 6px 18px rgba(0,0,0,0.05);
+    border-top:4px solid rgb(159,159,239);
+  }
+  .metric-card .label{ font-family:Arial, sans-serif; font-size:11.5px; text-transform:uppercase; letter-spacing:.4px; color:#8b8b95; font-weight:700; }
+  .metric-card .value{ font-size:26px; color:#0A1628; margin-top:6px; font-weight:700; }
+  .metric-card .unit{ font-family:Arial, sans-serif; font-size:12px; color:#999; }
+
+
+  .section-title{ font-size:20px; color:#0A1628; margin:8px 0 18px; display:flex; align-items:center; gap:10px; }
+  .section-title .dot{ width:10px; height:10px; border-radius:50%; background:#E1132A; }
+
+
+  .timeline{ position:relative; padding-left:26px; margin-bottom:40px; }
+  .timeline::before{
+    content:''; position:absolute; left:6px; top:6px; bottom:6px; width:2px; background:#E3E1F5;
+  }
+  .t-entry{ position:relative; padding-bottom:26px; }
+  .t-entry:last-child{ padding-bottom:0; }
+  .t-entry::before{
+    content:''; position:absolute; left:-26px; top:4px; width:14px; height:14px;
+    border-radius:50%; background:rgb(159,159,239); border:3px solid #fff; box-shadow:0 0 0 2px rgb(159,159,239);
+  }
+  .t-card{
+    background:#fff; border-radius:14px; padding:16px 20px; box-shadow:0 6px 18px rgba(0,0,0,0.05);
+  }
+  .t-time{ font-family:Arial, sans-serif; font-size:12px; font-weight:700; color:#E1132A; text-transform:uppercase; letter-spacing:.4px; }
+  .t-title{ font-size:17px; color:#0A1628; margin:4px 0 6px; }
+  .t-text{ font-size:14.5px; color:#555; line-height:1.6; }
+  .t-tags{ margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+  .t-tags span{
+    font-family:Arial, sans-serif; font-size:11.5px; background:#F2F1FC; color:#5b5b8a;
+    padding:4px 10px; border-radius:20px; font-weight:700;
+  }
+
+ 
+  .feed-table{ width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,0.05); margin-bottom:36px; }
+  .feed-table th{
+    background:rgb(159,159,239); color:#0A1628; font-family:Arial, sans-serif;
+    font-size:12.5px; text-transform:uppercase; letter-spacing:.3px; text-align:left; padding:12px 16px;
+  }
+  .feed-table td{ padding:13px 16px; font-size:14.5px; border-bottom:1px solid #F0F0F5; color:#333; }
+  .feed-table tr:last-child td{ border-bottom:none; }
+  .feed-table td.qty{ font-family:Arial, sans-serif; font-weight:700; color:#0A1628; }
+
+  .caregiver-note{
+    background:#FFF7E6; border:1px solid #F5E3B3; border-radius:14px;
+    padding:18px 22px; font-size:14.5px; color:#6b5a1f; line-height:1.6; margin-bottom:10px;
+  }
+  .caregiver-note b{ font-family:Arial, sans-serif; }
+
+  .empty-state{
+    text-align:center; padding:50px 20px; color:#8b8b95; font-family:Arial, sans-serif;
+  }
+
+  @media(max-width:720px){
+    .metric-grid{ grid-template-columns:repeat(2,1fr); }
+    .topbar{ padding:14px 20px; border-radius:0 0 24px 24px; }
+    .profile-card{ flex-direction:column; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="name">Caring Hearts</span>
+    <span class="tag">Caring hands, healing hearts</span>
+  </div>
+  <a href="update.html" class="back">&larr; Back to Home</a>
+</div>
+
+<div class="updates-hero">
+  <h1>Family Updates</h1>
+  <p>Follow your loved one's care, day by day.</p>
+</div>
+
+<div class="mode-toggle">
+  <button class="active" onclick="showPanel('patient', this)">Patient Care</button>
+  <button onclick="showPanel('baby', this)">Baby Care</button>
+</div>
+
+<div class="wrap">
+
+ 
+  <div class="panel active" id="panel-patient">
+
+    <div class="profile-card">
+      <div class="profile-photo" id="pPhoto">K</div>
+      <div class="profile-info">
+        <h2 id="pName">Kamala Devi</h2>
+        <p id="pMeta">Age 78 &nbsp;·&nbsp; Nurse Care &nbsp;·&nbsp; Andheri, Mumbai</p>
+        <span class="badge" id="pStatus">Care in progress</span>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="label">Blood Pressure</div>
+        <div class="value">128/82</div>
+        <div class="unit">mmHg · 8:10 AM</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Sugar Level</div>
+        <div class="value">116</div>
+        <div class="unit">mg/dL · Fasting</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Temperature</div>
+        <div class="value">98.4°F</div>
+        <div class="unit">Normal</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Mood Today</div>
+        <div class="value">🙂</div>
+        <div class="unit">Cheerful</div>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="dot"></span> Today's Timeline</div>
+    <div class="timeline" id="patientTimeline">
+      <div class="t-entry">
+        <div class="t-card">
+          <div class="t-time">8:00 AM</div>
+          <div class="t-title">Morning medication & vitals</div>
+          <div class="t-text">Blood pressure and sugar checked after breakfast. All readings within normal range. Patient took morning tablets on time.</div>
+          <div class="t-tags"><span>Medication</span><span>Vitals</span></div>
+        </div>
+      </div>
+      <div class="t-entry">
+        <div class="t-card">
+          <div class="t-time">11:30 AM</div>
+          <div class="t-title">Light physiotherapy session</div>
+          <div class="t-text">20 minutes of guided leg and shoulder movement exercises. Patient managed well with minimal support and was in good spirits.</div>
+          <div class="t-tags"><span>Physiotherapy</span><span>Mobility</span></div>
+        </div>
+      </div>
+      <div class="t-entry">
+        <div class="t-card">
+          <div class="t-time">1:15 PM</div>
+          <div class="t-title">Lunch & afternoon rest</div>
+          <div class="t-text">Finished full lunch — rice, dal, and vegetables. Rested for about an hour afterward, slept peacefully.</div>
+          <div class="t-tags"><span>Meals</span><span>Rest</span></div>
+        </div>
+      </div>
+      <div class="t-entry">
+        <div class="t-card">
+          <div class="t-time">6:00 PM</div>
+          <div class="t-title">Evening walk & family video call</div>
+          <div class="t-text">Short walk in the balcony followed by a video call with family. Patient was talkative and in a happy mood throughout.</div>
+          <div class="t-tags"><span>Activity</span><span>Mood</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caregiver-note">
+      <b>Caregiver's note:</b> Overall a good day — appetite and energy levels were both better than yesterday. Will continue the same physiotherapy routine tomorrow morning.
+    </div>
+  </div>
+
+ 
+  <div class="panel" id="panel-baby">
+
+    <div class="profile-card">
+      <div class="profile-photo" id="bPhoto">B</div>
+      <div class="profile-info">
+        <h2 id="bName">Baby Aadhira</h2>
+        <p id="bMeta">4 months old &nbsp;·&nbsp; Baby Care &nbsp;·&nbsp; Andheri, Mumbai</p>
+        <span class="badge">Growing well</span>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <div class="label">Weight</div>
+        <div class="value">6.4</div>
+        <div class="unit">kg</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Height</div>
+        <div class="value">61</div>
+        <div class="unit">cm</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Temperature</div>
+        <div class="value">98.2°F</div>
+        <div class="unit">Normal</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Sleep Today</div>
+        <div class="value">14</div>
+        <div class="unit">hours</div>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="dot"></span> Feeding & Food Log</div>
+    <table class="feed-table">
+      <tr><th>Time</th><th>Food / Feed</th><th>Quantity</th><th>Notes</th></tr>
+      <tr><td>6:30 AM</td><td>Breast milk</td><td class="qty">120 ml</td><td>Fed well, no fuss</td></tr>
+      <tr><td>9:30 AM</td><td>Formula milk</td><td class="qty">90 ml</td><td>Finished full bottle</td></tr>
+      <tr><td>12:00 PM</td><td>Mashed banana</td><td class="qty">2 tbsp</td><td>First time trying — liked it</td></tr>
+      <tr><td>3:00 PM</td><td>Breast milk</td><td class="qty">100 ml</td><td>Slightly fussy, settled after</td></tr>
+      <tr><td>6:30 PM</td><td>Cereal porridge</td><td class="qty">3 tbsp</td><td>Ate calmly, burped after</td></tr>
+      <tr><td>9:00 PM</td><td>Formula milk</td><td class="qty">110 ml</td><td>Fed before bedtime</td></tr>
+    </table>
+
+    <div class="section-title"><span class="dot"></span> Today's Timeline</div>
+    <div class="timeline" id="babyTimeline">
+      <div class="t-entry">
+        <div class="t-card">
+          <div class="t-time">7:00 AM</div>
+          <div class="t-title">Morning bath & check-up</div>
+          <div class="t-text">Warm sponge bath given. Temperature and weight checked — both normal for her age.</div>
+          <div class="t-tags"><span>Hygiene</span><span>Vitals</span></div>
+        </div>
+      </div>
+      <div class="t-entry">
+        <div class="t-card">
+          <div class="t-time">10:00 AM</div>
+          <div class="t-title">Tummy time & play</div>
+          <div class="t-text">15 minutes of supervised tummy time. Baby was active and alert, enjoyed the soft toys.</div>
+          <div class="t-tags"><span>Activity</span><span>Development</span></div>
+        </div>
+      </div>
+      <div class="t-entry">
+        <div class="t-card">
+          <div class="t-time">1:30 PM</div>
+          <div class="t-title">Afternoon nap</div>
+          <div class="t-text">Slept for close to 2 hours without waking. Room kept dim and quiet as usual.</div>
+          <div class="t-tags"><span>Sleep</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="caregiver-note">
+      <b>Caregiver's note:</b> Baby is feeding well and took to mashed banana nicely today. Sleep pattern is steady. Will introduce a small portion of mashed apple tomorrow.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showPanel(name, btn){
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    document.querySelectorAll('.mode-toggle button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  
+  (function(){
+    try{
+      const bookings = JSON.parse(localStorage.getItem('ch_bookings') || '[]');
+      if(bookings.length){
+        const latest = bookings[bookings.length - 1];
+        if(latest.careType !== 'Baby Care'){
+          document.getElementById('pName').textContent = latest.patientName || 'Patient';
+          document.getElementById('pMeta').textContent =
+            (latest.age ? 'Age ' + latest.age + ' · ' : '') +
+            (latest.careType || 'Care') +
+            (latest.city ? ' · ' + latest.city : '');
+          document.getElementById('pPhoto').textContent = (latest.patientName || 'P').trim().charAt(0).toUpperCase();
+        } else {
+          document.getElementById('bName').textContent = latest.patientName || 'Baby';
+          document.getElementById('bMeta').textContent =
+            (latest.age ? latest.age + ' · ' : '') +
+            'Baby Care' +
+            (latest.city ? ' · ' + latest.city : '');
+          document.getElementById('bPhoto').textContent = (latest.patientName || 'B').trim().charAt(0).toUpperCase();
+        }
+      }
+    } catch(e){ /* localStorage unavailable — demo data stays as is */ }
+  })();
+</script>
+
+</body>
+</html>

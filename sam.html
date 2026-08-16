@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caring Hearts</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" type="image/png" sizes="48x48" href="img1-removebg-preview.png">
+</head>
+
+<body>
+<nav class="navbar">
+  <div class="nav-logo">
+    
+    <img src="img1-removebg-preview.png" alt="Logo" class="logo-img">
+    <span class="logo-text">Caring hands, healing hearts</span>
+   </div> 
+    <ul class="nav-links">
+    <li><a href="about.html"><span>About Us</span></a></li>
+    <li class="dropdown">
+      <a href="#">Services ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">Attendant</a></li>
+        <li><a href="#">Nursing</a></li>
+        <li><a href="#">Elderly Care</a></li>
+        <li><a href="#">Physiotherapist</a></li>
+        <li><a href="#">Baby Care</a></li>
+        <li><a href="#">Medical Equipment</a></li>
+      </ul>
+    </li>
+    <li><a href="blogs.html">Blogs</a></li>
+  </ul>
+
+  
+<div class="nav-right">
+  <a href="tel:08069048802" class="call-btn">📞 Call Us - 1800-123-4567</a>
+  <a href="#" class="login-btn" onclick="openLogin(event)" id="loginBtn">Login</a>
+</div>
+  <div class="login-form" id="loginForm">
+    <span onclick="closeLogin()" style="position:absolute; top:15px; right:20px; cursor:pointer; font-size:24px; color:#7C8798;">&times;</span>
+      <!--iframe src="login.html" style="width:100%; height:600px; border:none;"></iframe-->
+      <div class="panel">
+    <div class="eyebrow"><span class="dot"></span>SECURE ACCESS</div>
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in with your credentials to continue to your dashboard.</p>
+
+    <form id="loginFormInner" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email address</label>
+        <div class="input-wrap">
+          <input type="email" id="loginEmail" name="email" placeholder="you@company.com" required autocomplete="email">
+          <span class="underline-glow"></span>
+        </div>
+      </div>
+
+
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="loginPassword" name="password" placeholder="••••••••" required autocomplete="current-password">
+          <button type="button" class="toggle-pass" id="togglePass">Show</button>
+          <span class="underline-glow"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="remember">
+          <input type="checkbox" name="remember">
+          Remember me
+        </label>
+        <a href="forgot-password.html" class="link">Forgot access code?</a>
+      </div>
+
+      <button type="submit" class="submit">
+        Authenticate
+        <span class="arrow">→</span>
+      </button>
+    </form>
+
+    <div class="divider">OR</div>
+   <p class="footer-text">Don't have an account? <a href="request-access.html" class="link">Request access</a></p>
+
+  </div>
+
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
+
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">About Us</a>
+  <a href="#">Services</a>
+  <a href="#">Blogs</a>
+  <a href="#">Book Now</a>
+</div>
+ 
+<main>
+  <div class="hero-content">
+ <div class="hero-right">
+      <img src="img2.jpg" alt="Healthcare Image" class="main-image">
+    </div>
+    <div class="hero-left">
+      <h1 class="main-heading">Largest Home<br>
+        Healthcare Service<br>
+        Provider In<br>
+        <span class="text-highlight">Mumbai & Delhi</span>
+      </h1>
+      <p class="hero-bottom-text">Your health & wellness, our priority:<br>
+        Experience personal care & support with Care Assist.</p>
+      <a href="#" class="hero-btn" id="requestCallBtn">Request a Call Back</a>
+    </div>   
+</main>
+    <div class="cb-overlay" id="cbOverlay">
+  <div class="cb-modal">
+    <button type="button" class="cb-close" id="cbClose">&times;</button>
+
+  
+    <div id="cbFormStep">
+      <h2>Request a Call Back</h2>
+      <p class="cb-sub">Share the patient's details below. Our team will confirm the booking, and family members can then follow daily updates online.</p>
+
+      <div class="cb-storage-error" id="cbStorageError">Something went wrong saving this booking on your device. Please try again.</div>
+
+      <div class="cb-row">
+        <div class="cb-field" id="cbFieldName">
+          <label for="cbPatientName">Patient full name</label>
+          <input type="text" id="cbPatientName" placeholder="e.g. Kamala Devi">
+          <div class="cb-error" id="cbErrName">Please enter the patient's name.</div>
+        </div>
+        <div class="cb-field" id="cbFieldAge">
+          <label for="cbPatientAge">Age</label>
+          <input type="text" id="cbPatientAge" placeholder="e.g. 78">
+          <div class="cb-error" id="cbErrAge">Please enter a valid age.</div>
+        </div>
+      </div>
+
+      <div class="cb-row">
+        <div class="cb-field" id="cbFieldCareType">
+          <label for="cbCareType">Care type needed</label>
+          <select id="cbCareType">
+            <option value="">Choose service…</option>
+            <option value="Care Giver / Elderly Care">Care Giver / Elderly Care</option>
+            <option value="Nurse">Nurse</option>
+            <option value="Physiotherapy">Physiotherapy</option>
+            <option value="Baby Care">Baby Care</option>
+          </select>
+          <div class="cb-error" id="cbErrCareType">Please choose a service.</div>
+        </div>
+        <div class="cb-field">
+          <label for="cbCity">City / Address</label>
+          <input type="text" id="cbCity" placeholder="e.g. Andheri, Mumbai">
+        </div>
+      </div>
+
+      <div class="cb-row">
+        <div class="cb-field" id="cbFieldFamilyName">
+          <label for="cbFamilyName">Your name (family contact)</label>
+          <input type="text" id="cbFamilyName" placeholder="e.g. Ramesh Kumar">
+          <div class="cb-error" id="cbErrFamilyName">Please enter your name.</div>
+        </div>
+        <div class="cb-field" id="cbFieldPhone">
+          <label for="cbFamilyPhone">Phone number</label>
+          <input type="text" id="cbFamilyPhone" placeholder="e.g. 98765 43210">
+          <div class="cb-error" id="cbErrPhone">Please enter a valid phone number.</div>
+        </div>
+      </div>
+
+      <div class="cb-row">
+        <div class="cb-field">
+          <label for="cbNotes">Additional notes (optional)</label>
+          <textarea id="cbNotes" placeholder="Any specific requirements…"></textarea>
+        </div>
+      </div>
+
+      <button type="button" class="cb-submit" id="cbSubmit">Confirm Booking</button>
+    </div>
+
+    
+    <div id="cbConfirmStep" class="cb-confirm">
+      <div class="cb-check">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2F8F5B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2>Booking Confirmed</h2>
+      <p id="cbConfirmText"></p>
+      <div class="cb-id" id="cbBookingId"></div>
+      <div class="cb-actions">
+        <a href="update.html" target="_blank" class="cb-view-link">View Family Updates Page</a>
+        <button type="button" class="cb-close-btn" id="cbDone">Close</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function(){
+    const $ = id => document.getElementById(id);
+    const overlay = $('cbOverlay');
+
+    $('requestCallBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      overlay.classList.add('show');
+      $('cbFormStep').style.display = 'block';
+      $('cbConfirmStep').classList.remove('show');
+    });
+
+    function closeModal(){ overlay.classList.remove('show'); }
+    $('cbClose').addEventListener('click', closeModal);
+    $('cbDone').addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+    function setErr(fieldId, errId, show){
+      $(fieldId).classList.toggle('invalid', show);
+      $(errId).classList.toggle('show', show);
+    }
+
+    $('cbSubmit').addEventListener('click', () => {
+      $('cbStorageError').classList.remove('show');
+
+      const name = $('cbPatientName').value.trim();
+      const age = $('cbPatientAge').value.trim();
+      const careType = $('cbCareType').value;
+      const city = $('cbCity').value.trim();
+      const familyName = $('cbFamilyName').value.trim();
+      const phone = $('cbFamilyPhone').value.trim();
+      const notes = $('cbNotes').value.trim();
+
+      const ageValid = /^\d{1,3}$/.test(age);
+      const phoneValid = /^[\d\s+()-]{7,15}$/.test(phone);
+
+      setErr('cbFieldName','cbErrName', !name);
+      setErr('cbFieldAge','cbErrAge', !ageValid);
+      setErr('cbFieldCareType','cbErrCareType', !careType);
+      setErr('cbFieldFamilyName','cbErrFamilyName', !familyName);
+      setErr('cbFieldPhone','cbErrPhone', !phoneValid);
+
+      if(!name || !ageValid || !careType || !familyName || !phoneValid) return;
+
+      const btn = $('cbSubmit');
+      const original = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Confirming…';
+
+      setTimeout(() => {
+        const booking = {
+          id: 'b_' + Date.now(),
+          patientName: name,
+          age: age,
+          careType: careType,
+          city: city,
+          familyName: familyName,
+          familyPhone: phone,
+          notes: notes,
+          bookedAt: new Date().toISOString(),
+          status: 'confirmed'
+        };
+
+        try{
+          const existing = JSON.parse(localStorage.getItem('ch_bookings') || '[]');
+          existing.push(booking);
+          localStorage.setItem('ch_bookings', JSON.stringify(existing));
+        } catch(err){
+          btn.disabled = false;
+          btn.textContent = original;
+          $('cbStorageError').classList.add('show');
+          return;
+        }
+
+        btn.disabled = false;
+        btn.textContent = original;
+
+        $('cbFormStep').style.display = 'none';
+        $('cbConfirmStep').classList.add('show');
+        $('cbConfirmText').textContent = `We've booked ${careType} for ${name}. Our team will call ${familyName} shortly to finalize the schedule.`;
+        $('cbBookingId').textContent = 'Booking ID: ' + booking.id;
+
+        
+        ['cbPatientName','cbPatientAge','cbCity','cbFamilyName','cbFamilyPhone','cbNotes'].forEach(id => $(id).value = '');
+        $('cbCareType').value = '';
+        ['cbFieldName','cbFieldAge','cbFieldCareType','cbFieldFamilyName','cbFieldPhone'].forEach(id => $(id).classList.remove('invalid'));
+        ['cbErrName','cbErrAge','cbErrCareType','cbErrFamilyName','cbErrPhone'].forEach(id => $(id).classList.remove('show'));
+      }, 800);
+    });
+  })();
+</script>
+  </div>
+ 
+<div class="body" id="body">
+  <a href="javascript:void(0)" class="tab-link active" onclick="showTab('caregiver',this)">Care Giver/ Elderly Care</a>
+  <a href="javascript:void(0)" class="tab-link" onclick="showTab('nurse',this)">Nurse</a>
+  <a href="javascript:void(0)" class="tab-link" onclick="showTab('physio',this)">Physiotherapy</a>
+  <a href="javascript:void(0)" class="tab-link" onclick="showTab('baby',this)">Baby Care</a>
+</div>
+
+<div class="tab-content active" id="caregiver">
+  <div class="service-section">
+    <div class="service-img">
+      <img src="img3.jpg" alt="Caregiver">
+    </div>
+    <div class="service-info">
+      <h2>Hire our Verified Caregivers</h2>
+      <p>Hire skilled and trusted caregivers to provide best home healthcare for your loved ones.</p>
+      <ul>
+        <li>Oral hygiene and bed bath/sponge bath</li>
+        <li>Cleanliness of patients room</li>
+        <li>Feeding and bathroom assistance</li>
+        <li>Light massage (10-15 mins)</li>
+      </ul>
+      <a href="#bookingForm" class="service-btn">Book now & save up to 20%!</a>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="nurse">
+  <div class="service-section">
+    <div class="service-img">
+      <img src="img4.jpg" alt="Nurse">
+    </div>
+    <div class="service-info">
+      <h2>Choose our Expert Nurses</h2>
+      <p>Find skilled and reliable nurses certified to handle medical conditions.</p>
+      <ul>
+        <li>Ryles tube insertion and feeding</li>
+        <li>Caring and dressing wounds</li>
+        <li>IV medication and fluid management</li>
+        <li>Monitoring of vital signs</li>
+      </ul>
+      <a href="#bookingForm" class="service-btn">Book now & save up to 20%!</a>   
+    </div>  
+  </div>
+</div>
+
+<div class="tab-content" id="physio">
+  <div class="service-section">
+    <div class="service-img">
+      <img src="img5.jpg" alt="Physiotherapy">
+    </div>
+    <div class="service-info">
+      <h2>Book our Experienced Physiotherapists</h2>
+      <p>Heal faster at home with Care Assist's trusted physiotherapy services.</p>
+      <ul>
+        <li>Therapy for general injuries</li>
+        <li>Treatment of frequent body pains</li>
+        <li>Physiotherapy for stroke & spinal cord</li>
+        <li>Speedy recovery after surgery</li>
+      </ul>
+      <a href="#bookingForm" class="service-btn">Book now & save up to 20%!</a>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="baby">
+  <div class="service-section">
+    <div class="service-img">
+      <img src="img6.jpg" alt="Baby Care">
+    </div>
+    <div class="service-info">
+      <h2>Experienced Baby Sitter and Nanny</h2>
+      <p>Caring and experienced baby sitters who are experts in taking care of babies.</p>
+      <ul>
+        <li>Bathing and dressing</li>
+        <li>Children's laundry</li>
+        <li>Changing diapers and potty-training</li>
+        <li>Organizing bedrooms/toys</li>
+      </ul>
+      <a href="#bookingForm" class="service-btn">Book now & save up to 20%!</a>
+    </div>
+  </div>
+</div>
+
+<div class="steps-section">
+  <div class="step">
+<h1> Level up your home health care service with<span style="color:#0077b6"> 3 easy steps </span></h1>
+
+<section class="steps">
+
+    <div class="top-line">
+        <div class="circle">1</div>
+        <div class="line"></div>
+
+        <div class="circle">2</div>
+        <div class="line"></div>
+
+        <div class="circle">3</div>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <i class="fa-solid fa-phone-volume icon"></i>
+
+            <h3>On-call consultation with our esteemed care expert within 10 minutes</h3>
+
+            <div class="box">
+                Our dedicated care expert will attentively comprehend your needs and requirements to provide you with superior home care services.
+            </div>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-users icon"></i>
+
+            <h3>Choose from provided profiles</h3>
+
+            <div class="box">
+                Please peruse the given matching profiles and make a choice. Selecting from the provided options ensures a faster allocation.
+            </div>
+             
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-hand-holding-heart icon"></i>
+
+            <h3>Assignment process initiated to deliver personalized services</h3>
+
+            <div class="box middle-box">
+    Please peruse the given matching profiles and make a choice. Selecting from the provided options ensures a faster allocation.
+</div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="callback">
+
+    <div class="left">
+        <img src="grp.jpg" alt="Nurse" >
+    </div>
+
+    <div class="right">
+
+        <h2>Request a Callback</h2>
+
+        <form id="bookingForm">
+            <input type="text" placeholder="Name">
+
+            <input type="tel" placeholder="Phone">
+
+<select id="city" name="city">
+    <option value="">-- Select City --</option>
+
+    <option>Ahmedabad</option>
+    <option>Amritsar</option>
+    <option>Bengaluru</option>
+    <option>Bhopal</option>
+    <option>Bhubaneswar</option>
+    <option>Chandigarh</option>
+    <option>Chennai</option>
+    <option>Coimbatore</option>
+    <option>Dehradun</option>
+    <option>Delhi</option>
+    <option>Dhanbad</option>
+    <option>Faridabad</option>
+    <option>Ghaziabad</option>
+    <option>Gurugram</option>
+    <option>Guwahati</option>
+    <option>Hyderabad</option>
+    <option>Indore</option>
+    <option>Jaipur</option>
+    <option>Jammu</option>
+    <option>Jamshedpur</option>
+    <option>Kochi</option>
+    <option>Kolkata</option>
+    <option>Lucknow</option>
+    <option>Ludhiana</option>
+    <option>Madurai</option>
+    <option>Mangaluru</option>
+    <option>Mumbai</option>
+    <option>Mysuru</option>
+    <option>Nagpur</option>
+    <option>Nashik</option>
+    <option>Noida</option>
+    <option>Patna</option>
+    <option>Pune</option>
+    <option>Raipur</option>
+    <option>Rajkot</option>
+    <option>Ranchi</option>
+    <option>Surat</option>
+    <option>Thane</option>
+    <option>Thiruvananthapuram</option>
+    <option>Tiruchirappalli</option>
+    <option>Tirunelveli</option>
+    <option>Udaipur</option>
+    <option>Vadodara</option>
+    <option>Varanasi</option>
+    <option>Vijayawada</option>
+    <option>Visakhapatnam</option>
+</select>
+
+            
+            <select name="requirements" id="requirements">
+    <option value="">-- Select Requirement --</option>
+    <option value="24/7 Nursing Care">24/7 Nursing Care</option>
+    <option value="Home Nursing Services">Home Nursing Services</option>
+    <option value="Personal Hygiene Assistance">Personal Hygiene Assistance</option>
+    <option value="Medication Management">Medication Management</option>
+    <option value="Doctor Consultation Support">Doctor Consultation Support</option>
+    <option value="Physiotherapy Assistance">Physiotherapy Assistance</option>
+    <option value="Post-Surgery Care">Post-Surgery Care</option>
+    <option value="Dementia & Alzheimer's Care">Dementia & Alzheimer's Care</option>
+    <option value="Bedridden Patient Care">Bedridden Patient Care</option>
+    <option value="Palliative Care">Palliative Care</option>
+    <option value="Emergency Medical Support">Emergency Medical Support</option>
+    <option value="Vital Signs Monitoring">Vital Signs Monitoring</option>
+    <option value="Nutrition & Meal Assistance">Nutrition & Meal Assistance</option>
+    <option value="Mobility & Walking Assistance">Mobility & Walking Assistance</option>
+    <option value="Companion Care">Companion Care</option>
+    <option value="Bathing & Grooming Assistance">Bathing & Grooming Assistance</option>
+    <option value="Dressing Assistance">Dressing Assistance</option>
+    <option value="Toileting & Incontinence Care">Toileting & Incontinence Care</option>
+    <option value="Wound Dressing & Injection Support">Wound Dressing & Injection Support</option>
+    <option value="Regular Health Check-ups">Regular Health Check-ups</option>
+    <option value="Family Caregiver Support">Family Caregiver Support</option>
+    <option value="Medical Equipment Assistance">Medical Equipment Assistance</option>
+    <option value="Transportation for Hospital Visits">Transportation for Hospital Visits</option>
+    <option value="Mental & Emotional Well-being Support">Mental & Emotional Well-being Support</option>
+    <option value="Customized Care Plans">Customized Care Plans</option>
+</select>
+
+            <button>Submit</button>
+        </form>
+
+    </div>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const nameInput = this.querySelector('input[type="text"]');
+  const phoneInput = this.querySelector('input[type="tel"]');
+  const city = document.getElementById('city').value;
+  const requirement = document.getElementById('requirements').value;
+
+  const name = nameInput.value.trim();
+  const phone = phoneInput.value.trim();
+
+  if (!name) {
+    alert('Please enter your name.');
+    return;
+  }
+  if (!/^[\d\s+()-]{7,15}$/.test(phone)) {
+    alert('Please enter a valid phone number.');
+    return;
+  }
+  if (!city) {
+    alert('Please select a city.');
+    return;
+  }
+  if (!requirement) {
+    alert('Please select a requirement.');
+    return;
+  }
+
+  alert('Thank you, ' + name + '! Your callback request for "' + requirement + '" in ' + city + ' has been received. Our team will contact you at ' + phone + ' shortly.');
+
+  this.reset();
+});
+  </script>
+</section>
+
+<section class="highlights-section">
+  <h2 class="highlights-title">Highlights of Caring Hearts</h2>
+
+  <div class="cards-container">
+
+   
+    <div class="card">
+      <div class="card-heading">
+        <span class="icon">✅</span>
+        <span>PROFESSIONAL &amp; COMPASSIONATE CAREGIVERS:</span>
+      </div>
+      <div class="card-body">
+        <span class="highlight">100%</span> court &amp; criminal verified*<br>
+        <span class="highlight">Certified</span> to handle medical conditions*<br>
+        Medically trained by our professionals for
+        <span class="highlight">70 hrs*</span>
+      </div>
+    </div>
+
+  
+    <div class="card">
+      <div class="card-heading">
+        <span class="icon">🤝</span>
+        <span>CONVENIENT AND PERSONALIZED SERVICES:</span>
+      </div>
+      <div class="card-body">
+        <span class="highlight">365 days</span> dedicated care manager*
+        Customized <span class="highlight">8hr/10hr/12hr/24hr</span> care plans*
+        <span class="highlight">2000+</span> caregivers, attendants &amp; nurse profiles
+      </div>
+    </div>
+
+   
+    <div class="card">
+      <div class="card-heading">
+        <span class="icon">🧮</span>
+        <span>TRANSPARENT PRICING:</span>
+      </div>
+      <div class="card-body">
+        <span class="highlight">No</span> Hidden Costs<br>
+        <span class="highlight">Competitively price</span> world class healthcare services<br>
+        <span class="highlight">Refund</span> on unsatisfactory service
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="testimonials">
+  <h2>Hear What Our Clients Have to Say</h2>
+
+  <div class="testi-container">
+
+    
+    <div class="testi-video">
+      <iframe 
+        width="100%" 
+        height="400" 
+        src="https://www.youtube.com/embed/jZMQsLm-pRo" 
+        title="Client Success Stories"
+        frameborder="0" 
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    
+    <div class="testi-review">
+      <div class="review-header">
+        <div class="reviewer">
+          
+          <div>
+            <h4>Nishesh Gupta</h4>
+            <p>1 month ago</p>
+          </div>
+        </div>
+        <div class="review-arrows">
+          <button onclick="prevReview()">&#10094;</button>
+          <button onclick="nextReview()">&#10095;</button>
+        </div>
+      </div>
+
+      <div class="review-body">
+        <div class="stars">⭐⭐⭐⭐⭐ <span class="verified">✅</span></div>
+        <p class="review-text" id="reviewText">
+          "We had an episode in which we needed care from a caregiver. 
+          We reached out to Care24. We were assigned Neelam Sharma as a 
+          caregiver and care manager Aakanksha. Both have been very helpful..."
+        </p>
+        <a href="#" class="read-more">Read more</a>
+      </div>
+
+      <div class="google-rating">
+        <strong>Google</strong> rating score: <strong>4.1</strong> of 5,
+        based on <strong>1,641 reviews</strong>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="news-section">
+  <h2>Caring Hearts news coverage</h2>
+  <p class="news-subtitle">Transforming home healthcare with quality home healthcare services in Mumbai, Delhi-NCR & Bangalore</p>
+
+  <div class="news-cards">
+
+    <div class="news-card">
+      <div class="news-card-top">
+        <img src="forbes.png" alt="Forbes" class="news-logo">
+        <span class="news-badge">Featured</span>
+      </div>
+      <h3><a href="#">JUNE 2019 A special presentation complimentary with Forbes to Care24</a></h3>
+      <p>Forbes India Marquee, a marketing initiative, is a complimentary supplement for automation and the rise in health and wellness. Care24 was started in 2014 by IIT Kanpur alumni Vipin Pathak.</p>
+    </div>
+
+    <div class="news-card">
+      <div class="news-card-top">
+        <img src="economic.png" alt="Economic Times" class="news-logo">
+        <span class="news-badge">Featured</span>
+      </div>
+      <h3><a href="#">Home caregiving thrives but talent needs to keep pace</a></h3>
+      <p>Proud to announce that Care24 is in a spree of market penetration as we have hired 3,000 – 5,000 caregiving staff in Mumbai and Delhi, determined to serve everyone who needs care.</p>
+    </div>
+
+    <div class="news-card">
+      <div class="news-card-top">
+        <img src="financial.png" alt="Financial Express" class="news-logo">
+        <span class="news-badge">Featured</span>
+      </div>
+      <h3><a href="#">Mumbai-based healthcare start-up in talks with investors to raise funds</a></h3>
+      <p>Care24 operates in Mumbai and Delhi. It raised $350,000 from India Quotient in 2015 and $4 million from SAIF Partners in 2016 and till date has raised $4.5 million.</p>
+    </div>
+
+  </div>
+
+  <div class="news-footer">
+    <a href="coverage.html" class="full-coverage-btn">Get Full Coverage →</a>
+  </div>
+
+</section>
+
+<section class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>What will be the work profile of the caretaker?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        The caretaker will assist with daily activities including personal hygiene, feeding, medication reminders, mobility assistance, and companionship for the elderly or patient.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>How can we Recognize that the person who came to our place is from Caring Hearts?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Every Care24 professional carries a verified ID card with their photo, name, and our company logo. You can also verify by calling our helpline number before their arrival.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>How and when will I get a replacement?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        In case of any issues with your assigned caregiver, we provide a replacement within 24-48 hours. Just call our support team and we will arrange it immediately.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>Could I meet the caretaker before the appointment?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Yes! We encourage families to meet the caretaker before the assignment begins. You can schedule a meeting through our app or by calling our care manager.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>What if the caretaker does not turn up?</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        If your caretaker does not show up, please contact our 24/7 helpline immediately. We will arrange an emergency replacement as soon as possible.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="map-section">
+    <h2>Our Location</h2>
+<div style="position:relative; width:100%; padding-bottom:56.25%; height:0; overflow:hidden;">
+  <iframe
+      src="https://www.google.com/maps?q=123+Nursing+Care+Street+Tamil+Nadu+India&output=embed"
+      style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+  
+</section>
+ 
+
+
+<footer class="footer">
+    <div class="footer-container">
+
+        
+        <div class="footer-box">
+            <h2>Elderly Nursing Care</h2>
+            <p>
+                We are committed to providing compassionate, professional, and
+                personalized elderly care services that ensure comfort, dignity,
+                safety, and a better quality of life for every senior citizen.
+            </p>
+        </div>
+
+       
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="sam.html">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Doctors</a></li>
+                <li><a href="#">Testimonials</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Our Services</h3>
+            <ul>
+                <li>✔ Home Nursing</li>
+                <li>✔ Elderly Care</li>
+                <li>✔ Medical Assistance</li>
+                <li>✔ Physiotherapy</li>
+                <li>✔ Emergency Support</li>
+                <li>✔ Health Monitoring</li>
+            </ul>
+        </div>
+
+       
+        <div class="footer-box">
+            <h3>Contact Us</h3>
+            <p>📍 123, Nursing Care Street,<br>Tamil Nadu, India</p>
+            <p>📞 +91 98765 43210</p>
+            <p>✉ info@elderlynursingcare.com</p>
+            <p>🕒 Mon - Sat : 8.00 AM - 8.00 PM</p>
+
+            <div class="social-icons">
+                <a href="#">🌐</a>
+                <a href="#">📘</a>
+                <a href="#">📷</a>
+                <a href="#">💼</a>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 Elderly Nursing Care. All Rights Reserved |
+            Privacy Policy | Terms & Conditions
+        </p>
+    </div>
+</footer>
+
+<script src="web.js"></script>
+</body>
+</html>
+

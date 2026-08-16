@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caring Hearts · Daily Updates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="48x48" href="img1-removebg-preview.png">
+<style>
+  :root{
+    --paper:#EEF3EC;
+    --surface:#FFFFFF;
+    --surface-soft:#F6F8F4;
+    --ink:#233227;
+    --muted:#647062;
+    --border:#DCE4D8;
+    --forest:#3E6A4E;
+    --forest-dark:#2C4E38;
+    --peach:#E08C68;
+    --peach-soft:#F6DCCB;
+    --gold:#C9973E;
+    --rose:#C05C56;
+    --sky:#4E86A0;
+    --radius:16px;
+    --radius-sm:10px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    background:
+      radial-gradient(circle at 12% 0%, rgba(62,106,78,0.07) 0%, transparent 40%),
+      radial-gradient(circle at 92% 90%, rgba(224,140,104,0.10) 0%, transparent 45%),
+      var(--paper);
+    font-family:'Public Sans', sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+  }
+
+  
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 28px;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    position:sticky; top:0; z-index:20;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand-mark{
+    width:34px; height:34px;
+    border-radius:9px;
+    background:linear-gradient(135deg, var(--forest), var(--forest-dark));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .brand-mark svg{ width:18px; height:18px; }
+  .brand-text .name{ font-family:'Fraunces', serif; font-weight:600; font-size:17px; line-height:1.1; }
+  .brand-text .tag{ font-size:11px; color:var(--muted); letter-spacing:.5px; }
+
+  .role-toggle{
+    display:flex;
+    background:var(--surface-soft);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:3px;
+    gap:2px;
+  }
+  .role-toggle button{
+    border:none;
+    background:transparent;
+    padding:8px 18px;
+    border-radius:999px;
+    font-family:'Public Sans', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    color:var(--muted);
+    cursor:pointer;
+    transition:all .18s ease;
+  }
+  .role-toggle button.active{
+    background:var(--forest);
+    color:#fff;
+    box-shadow:0 4px 12px rgba(44,78,56,.25);
+  }
+
+ 
+  .layout{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    max-width:1180px;
+    margin:0 auto;
+    gap:0;
+  }
+
+  .sidebar{
+    border-right:1px solid var(--border);
+    padding:22px 16px;
+    min-height:calc(100vh - 71px);
+  }
+  .sidebar h2{
+    font-size:12px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:600;
+    font-family:'Public Sans', sans-serif;
+    padding:0 8px 12px;
+  }
+
+  .patient-card{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 10px;
+    border-radius:var(--radius-sm);
+    cursor:pointer;
+    margin-bottom:4px;
+    border:1px solid transparent;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .patient-card:hover{ background:var(--surface-soft); }
+  .patient-card.active{
+    background:#EAF2E9;
+    border-color:#C9DDC3;
+  }
+  .avatar{
+    width:40px; height:40px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:14px;
+    color:#fff;
+    flex-shrink:0;
+  }
+  .p-name{ font-size:14px; font-weight:600; line-height:1.3; }
+  .p-meta{ font-size:11.5px; color:var(--muted); }
+
+ 
+  main{ padding:26px 32px 60px; }
+
+  .patient-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+  .patient-header .who{ display:flex; align-items:center; gap:14px; }
+  .patient-header .avatar{ width:52px; height:52px; font-size:17px; }
+  .patient-header h1{ font-size:22px; font-weight:600; }
+  .patient-header .sub{ font-size:13px; color:var(--muted); margin-top:2px; }
+
+  .last-update-chip{
+    font-size:12px;
+    color:var(--forest-dark);
+    background:#EAF2E9;
+    border:1px solid #C9DDC3;
+    padding:6px 12px;
+    border-radius:999px;
+    font-weight:600;
+  }
+
+ 
+  .banner{
+    display:none;
+    align-items:flex-start;
+    gap:10px;
+    padding:13px 16px;
+    border-radius:var(--radius-sm);
+    font-size:13.5px;
+    margin-bottom:18px;
+    border:1px solid transparent;
+  }
+  .banner.show{ display:flex; }
+  .banner.error{
+    background:#FBEBE9;
+    border-color:#EDC3BE;
+    color:#8E3A33;
+  }
+  .banner.success{
+    background:#EAF2E9;
+    border-color:#C9DDC3;
+    color:var(--forest-dark);
+  }
+  .banner svg{ width:16px; height:16px; flex-shrink:0; margin-top:1px; }
+  .banner .msg strong{ display:block; font-weight:700; margin-bottom:1px; }
+
+  
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:9px; top:6px; bottom:6px;
+    width:2px;
+    background:linear-gradient(to bottom, var(--forest) 0%, var(--border) 12%, var(--border) 88%, transparent 100%);
+  }
+
+  .entry{
+    position:relative;
+    padding-bottom:22px;
+  }
+  .entry:last-child{ padding-bottom:0; }
+
+  .leaf-node{
+    position:absolute;
+    left:-26px; top:2px;
+    width:20px; height:20px;
+  }
+
+  .entry-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+    padding:14px 16px;
+  }
+  .entry-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .entry-type{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:999px;
+  }
+  .entry-time{ font-size:11.5px; color:var(--muted); white-space:nowrap; }
+  .entry-note{ font-size:14px; line-height:1.5; color:var(--ink); }
+  .entry-by{ font-size:11.5px; color:var(--muted); margin-top:8px; }
+  .entry-vitals{
+    display:flex; gap:14px; margin-top:8px; flex-wrap:wrap;
+  }
+  .vital-chip{
+    font-size:11.5px;
+    background:var(--surface-soft);
+    border:1px solid var(--border);
+    padding:4px 9px;
+    border-radius:7px;
+    color:var(--muted);
+  }
+  .vital-chip b{ color:var(--ink); }
+
+  .type-vitals{ background:#E7F0F5; color:var(--sky); }
+  .type-meal{ background:#FBF1E1; color:var(--gold); }
+  .type-activity{ background:#EAF2E9; color:var(--forest-dark); }
+  .type-mood{ background:#FBEAE7; color:var(--rose); }
+  .type-medication{ background:#F3EAF5; color:#8451A3; }
+  .type-note{ background:#F1F1EE; color:#6B6E63; }
+
+  .empty-state{
+    text-align:center;
+    padding:50px 20px;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+ e
+  .composer{
+    margin-top:30px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .composer h3{ font-size:15px; font-weight:600; margin-bottom:4px; }
+  .composer .hint{ font-size:12.5px; color:var(--muted); margin-bottom:16px; }
+
+  .form-row{ display:flex; gap:14px; margin-bottom:14px; flex-wrap:wrap; }
+  .form-field{ flex:1; min-width:160px; }
+  .form-field label{
+    display:block; font-size:11.5px; font-weight:700; letter-spacing:.4px;
+    text-transform:uppercase; color:var(--muted); margin-bottom:6px;
+  }
+  select, textarea, input[type="text"]{
+    width:100%;
+    font-family:'Public Sans', sans-serif;
+    font-size:14px;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--surface-soft);
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  select:focus, textarea:focus, input:focus{
+    border-color:var(--forest);
+    background:#fff;
+  }
+  textarea{ resize:vertical; min-height:76px; font-family:'Public Sans', sans-serif; }
+  .field-error{
+    font-size:11.5px;
+    color:var(--rose);
+    margin-top:5px;
+    display:none;
+  }
+  .field-error.show{ display:block; }
+  .form-field.invalid select,
+  .form-field.invalid textarea{ border-color:var(--rose); background:#FBEBE9; }
+
+  .composer-actions{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:6px;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    border:none;
+    border-radius:9px;
+    padding:11px 20px;
+    font-family:'Public Sans', sans-serif;
+    font-size:13.5px;
+    font-weight:700;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--forest), var(--forest-dark));
+    color:#fff;
+  }
+  .btn-primary:hover{ transform:translateY(-1px); box-shadow:0 8px 18px rgba(44,78,56,.28); }
+  .btn-primary:disabled{ opacity:.6; cursor:not-allowed; transform:none; box-shadow:none; }
+  .btn-ghost{
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--muted);
+  }
+  .btn-ghost:hover{ border-color:var(--rose); color:var(--rose); }
+
+  .family-note{
+    display:flex; gap:10px; align-items:flex-start;
+    background:var(--surface-soft);
+    border:1px dashed var(--border);
+    border-radius:var(--radius-sm);
+    padding:14px 16px;
+    margin-bottom:20px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .family-note svg{ width:16px; height:16px; flex-shrink:0; margin-top:1px; color:var(--forest); }
+
+  [data-view="staff"] .family-only{ display:none; }
+  [data-view="family"] .staff-only{ display:none; }
+
+  @media (max-width: 780px){
+    .layout{ grid-template-columns:1fr; }
+    .sidebar{
+      border-right:none; border-bottom:1px solid var(--border);
+      display:flex; overflow-x:auto; gap:4px; min-height:auto;
+      padding:14px 16px;
+    }
+    .sidebar h2{ display:none; }
+    .patient-card{ flex-direction:column; text-align:center; min-width:90px; }
+    .p-meta{ display:none; }
+    main{ padding:20px 18px 50px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body data-view="family">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 21s-7.5-4.6-10-9.1C.5 8.2 2.4 4.5 6 4c2-.3 3.6.6 6 3 2.4-2.4 4-3.3 6-3 3.6.5 5.5 4.2 4 7.9C19.5 16.4 12 21 12 21z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="name">Caring Hearts</div>
+        <div class="tag">DAILY UPDATES</div>
+      </div>
+    </div>
+    <div class="role-toggle">
+      <button type="button" id="btnFamily" class="active">Family view</button>
+      <button type="button" id="btnStaff">Staff view</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>Residents</h2>
+      <div id="patientList"></div>
+    </aside>
+
+    <main>
+      <div class="family-note family-only">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>You're viewing updates shared by the care team. Entries appear here as soon as staff post them — no action needed from you.</span>
+      </div>
+
+      <div class="patient-header">
+        <div class="who">
+          <div class="avatar" id="headerAvatar"></div>
+          <div>
+            <h1 id="headerName"></h1>
+            <div class="sub" id="headerMeta"></div>
+          </div>
+        </div>
+        <div class="last-update-chip" id="lastUpdateChip"></div>
+      </div>
+
+      <div class="banner" id="banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="bannerIcon"></svg>
+        <div class="msg">
+          <strong id="bannerTitle"></strong>
+          <span id="bannerText"></span>
+        </div>
+      </div>
+
+      <div class="timeline" id="timeline"></div>
+
+      <div class="composer staff-only">
+        <h3>Post an update</h3>
+        <div class="hint">This will be added to <span id="composerPatientName">the resident's</span> timeline and becomes visible to family instantly.</div>
+
+        <div class="form-row">
+          <div class="form-field" id="fieldType">
+            <label for="updateType">Update type</label>
+            <select id="updateType">
+              <option value="">Choose type…</option>
+              <option value="vitals">Vitals check</option>
+              <option value="meal">Meal &amp; nutrition</option>
+              <option value="activity">Activity</option>
+              <option value="mood">Mood &amp; wellbeing</option>
+              <option value="medication">Medication</option>
+              <option value="note">General note</option>
+            </select>
+            <div class="field-error" id="errType">Please choose an update type.</div>
+          </div>
+          <div class="form-field" id="fieldStaff">
+            <label for="staffName">Your name</label>
+            <input type="text" id="staffName" placeholder="e.g. Nurse Priya">
+            <div class="field-error" id="errStaff">Please enter your name.</div>
+          </div>
+        </div>
+
+        <div class="form-row" id="vitalsRow" style="display:none;">
+          <div class="form-field">
+            <label for="vitalBp">Blood pressure</label>
+            <input type="text" id="vitalBp" placeholder="e.g. 128/82">
+          </div>
+          <div class="form-field">
+            <label for="vitalTemp">Temperature</label>
+            <input type="text" id="vitalTemp" placeholder="e.g. 98.4°F">
+          </div>
+          <div class="form-field">
+            <label for="vitalPulse">Pulse</label>
+            <input type="text" id="vitalPulse" placeholder="e.g. 76 bpm">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field" id="fieldNote">
+            <label for="updateNote">Note for family</label>
+            <textarea id="updateNote" placeholder="Write a short, clear update…" maxlength="500"></textarea>
+            <div class="field-error" id="errNote">Please write a short note (at least 5 characters).</div>
+          </div>
+        </div>
+
+        <div class="composer-actions">
+          <button type="button" class="btn btn-ghost" id="btnSimError">Simulate connection error</button>
+          <button type="button" class="btn btn-primary" id="btnPost">Post update</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+ 
+
+<script>
+ 
+  const TYPE_META = {
+    vitals:     { label:'Vitals',     cls:'type-vitals',     color:'#4E86A0' },
+    meal:       { label:'Meal',       cls:'type-meal',       color:'#C9973E' },
+    activity:   { label:'Activity',   cls:'type-activity',   color:'#3E6A4E' },
+    mood:       { label:'Mood',       cls:'type-mood',       color:'#C05C56' },
+    medication: { label:'Medication', cls:'type-medication', color:'#8451A3' },
+    note:       { label:'Note',       cls:'type-note',       color:'#6B6E63' },
+  };
+
+  const AVATAR_COLORS = ['#3E6A4E','#C9973E','#4E86A0','#C05C56','#8451A3'];
+
+  let patients = [
+    {
+      id:'p1', name:'Kamala Devi', room:'Room 12', age:78, avatarColor:0,
+      updates:[
+        { type:'vitals', note:'Blood pressure and pulse steady this morning, well within normal range.', time:'Today · 8:10 AM', by:'Nurse Priya', vitals:{bp:'126/80', temp:'98.2°F', pulse:'74 bpm'} },
+        { type:'meal', note:'Enjoyed breakfast fully — idli and sambar. Good appetite today.', time:'Today · 9:05 AM', by:'Caregiver Selvi' },
+        { type:'activity', note:'Took a 15-minute walk in the garden with assistance. Was in good spirits.', time:'Today · 10:40 AM', by:'Caregiver Selvi' },
+      ]
+    },
+    {
+      id:'p2', name:'Muthu Krishnan', room:'Room 7', age:82, avatarColor:1,
+      updates:[
+        { type:'mood', note:'Cheerful through the morning, enjoyed chatting with other residents at breakfast.', time:'Today · 8:30 AM', by:'Nurse Anitha' },
+        { type:'medication', note:'Morning medication given on schedule, no side effects observed.', time:'Today · 9:00 AM', by:'Nurse Anitha' },
+      ]
+    },
+    {
+      id:'p3', name:'Lakshmi Iyer', room:'Room 4', age:75, avatarColor:2,
+      updates:[
+        { type:'vitals', note:'Slightly elevated temperature noted; monitoring closely, doctor informed as a precaution.', time:'Yesterday · 6:15 PM', by:'Nurse Priya', vitals:{bp:'118/76', temp:'99.6°F', pulse:'82 bpm'} },
+        { type:'note', note:'Resting comfortably this evening. Family may call after 6 PM if they wish to check in.', time:'Yesterday · 7:00 PM', by:'Nurse Priya' },
+      ]
+    },
+    {
+      id:'p4', name:'Raghavan S.', room:'Room 9', age:80, avatarColor:3,
+      updates:[]
+    },
+  ];
+
+  let currentPatientId = 'p1';
+  let currentView = 'family';
+
+  const $ = (id) => document.getElementById(id);
+
+  function initials(name){
+    return name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  }
+
+  function leafSVG(color){
+    return `<svg viewBox="0 0 20 20" width="20" height="20">
+      <circle cx="10" cy="10" r="9" fill="${color}" opacity="0.14"/>
+      <path d="M10 15c-3-1-5-3.5-5-7 0-1.2.3-2.2.8-3 .9 1.7 2.7 2.5 4.2 3.6 1.5-1.1 3.3-1.9 4.2-3.6.5.8.8 1.8.8 3 0 3.5-2 6-5 7z"
+        fill="${color}" transform="rotate(20 10 10)"/>
+    </svg>`;
+  }
+
+  function renderPatientList(){
+    const list = $('patientList');
+    list.innerHTML = '';
+    patients.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'patient-card' + (p.id === currentPatientId ? ' active' : '');
+      div.innerHTML = `
+        <div class="avatar" style="background:${AVATAR_COLORS[p.avatarColor]}">${initials(p.name)}</div>
+        <div>
+          <div class="p-name">${p.name}</div>
+          <div class="p-meta">${p.room} · Age ${p.age}</div>
+        </div>`;
+      div.addEventListener('click', () => {
+        currentPatientId = p.id;
+        hideBanner();
+        renderAll();
+      });
+      list.appendChild(div);
+    });
+  }
+
+  function renderHeader(patient){
+    $('headerAvatar').style.background = AVATAR_COLORS[patient.avatarColor];
+    $('headerAvatar').textContent = initials(patient.name);
+    $('headerName').textContent = patient.name;
+    $('headerMeta').textContent = `${patient.room} · Age ${patient.age}`;
+    $('composerPatientName').textContent = patient.name + "'s";
+    if(patient.updates.length){
+      $('lastUpdateChip').style.display = 'inline-block';
+      $('lastUpdateChip').textContent = 'Last update: ' + patient.updates[0].time;
+    } else {
+      $('lastUpdateChip').style.display = 'inline-block';
+      $('lastUpdateChip').textContent = 'No updates yet';
+    }
+  }
+
+  function renderTimeline(patient){
+    const el = $('timeline');
+    if(!patient.updates.length){
+      el.style.paddingLeft = '0';
+      el.innerHTML = `<div class="empty-state">No updates have been posted for ${patient.name} yet.${currentView==='staff' ? ' Use the form below to post the first one.' : ''}</div>`;
+      return;
+    }
+    el.style.paddingLeft = '26px';
+    el.innerHTML = patient.updates.map(u => {
+      const meta = TYPE_META[u.type];
+      let vitalsHtml = '';
+      if(u.vitals){
+        vitalsHtml = `<div class="entry-vitals">
+          ${u.vitals.bp ? `<span class="vital-chip">BP <b>${u.vitals.bp}</b></span>` : ''}
+          ${u.vitals.temp ? `<span class="vital-chip">Temp <b>${u.vitals.temp}</b></span>` : ''}
+          ${u.vitals.pulse ? `<span class="vital-chip">Pulse <b>${u.vitals.pulse}</b></span>` : ''}
+        </div>`;
+      }
+      return `<div class="entry">
+        <div class="leaf-node">${leafSVG(meta.color)}</div>
+        <div class="entry-card">
+          <div class="entry-top">
+            <span class="entry-type ${meta.cls}">${meta.label}</span>
+            <span class="entry-time">${u.time}</span>
+          </div>
+          <div class="entry-note">${escapeHtml(u.note)}</div>
+          ${vitalsHtml}
+          <div class="entry-by">Posted by ${u.by}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function escapeHtml(str){
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function currentPatient(){
+    return patients.find(p => p.id === currentPatientId);
+  }
+
+  function renderAll(){
+    renderPatientList();
+    const patient = currentPatient();
+    renderHeader(patient);
+    renderTimeline(patient);
+  }
+
+
+  const ICONS = {
+    error: '<circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/>',
+    success: '<path d="M20 6 9 17l-5-5"/>'
+  };
+  function showBanner(kind, title, text){
+    const b = $('banner');
+    b.className = 'banner show ' + kind;
+    $('bannerIcon').innerHTML = ICONS[kind];
+    $('bannerTitle').textContent = title;
+    $('bannerText').textContent = text;
+    b.scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  function hideBanner(){
+    $('banner').className = 'banner';
+  }
+
+  
+  function setView(view){
+    currentView = view;
+    document.body.setAttribute('data-view', view);
+    $('btnFamily').classList.toggle('active', view === 'family');
+    $('btnStaff').classList.toggle('active', view === 'staff');
+    hideBanner();
+    renderTimeline(currentPatient());
+  }
+
+  $('btnFamily').addEventListener('click', () => setView('family'));
+
+  $('btnStaff').addEventListener('click', () => {
+    if(currentView === 'staff'){
+      return;
+    }
+    const code = prompt('Enter staff passcode to continue:');
+    if(code === null){
+      return;
+    }
+    if(code.trim() === 'CARE2026'){
+      setView('staff');
+    } else {
+      alert('Incorrect passcode. Access denied.');
+    }
+  });
+  
+  const updateType = $('updateType');
+  updateType.addEventListener('change', () => {
+    $('vitalsRow').style.display = updateType.value === 'vitals' ? 'flex' : 'none';
+  });
+
+  function setFieldError(fieldId, errId, show){
+    $(fieldId).classList.toggle('invalid', show);
+    $(errId).classList.toggle('show', show);
+  }
+
+  $('btnPost').addEventListener('click', () => {
+    hideBanner();
+    const type = updateType.value;
+    const staffName = $('staffName').value.trim();
+    const note = $('updateNote').value.trim();
+
+    let valid = true;
+    setFieldError('fieldType','errType', !type);
+    setFieldError('fieldStaff','errStaff', !staffName);
+    setFieldError('fieldNote','errNote', note.length < 5);
+    if(!type || !staffName || note.length < 5) valid = false;
+
+    if(!valid){
+      showBanner('error', "Couldn't post this update", 'Please fix the highlighted fields below and try again.');
+      return;
+    }
+
+    const btn = $('btnPost');
+    const original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Posting…';
+
+    setTimeout(() => {
+      const patient = currentPatient();
+      const entry = {
+        type, note, by: staffName,
+        time: 'Just now',
+      };
+      if(type === 'vitals'){
+        const bp = $('vitalBp').value.trim();
+        const temp = $('vitalTemp').value.trim();
+        const pulse = $('vitalPulse').value.trim();
+        if(bp || temp || pulse) entry.vitals = { bp, temp, pulse };
+      }
+      patient.updates.unshift(entry);
+
+     
+      updateType.value = '';
+      $('staffName').value = '';
+      $('updateNote').value = '';
+      $('vitalBp').value = ''; $('vitalTemp').value = ''; $('vitalPulse').value = '';
+      $('vitalsRow').style.display = 'none';
+      setFieldError('fieldType','errType', false);
+      setFieldError('fieldStaff','errStaff', false);
+      setFieldError('fieldNote','errNote', false);
+
+      btn.disabled = false;
+      btn.textContent = original;
+
+      renderAll();
+      showBanner('success', 'Update posted', `Shared to ${patient.name}'s family timeline.`);
+    }, 700);
+  });
+
+  $('btnSimError').addEventListener('click', () => {
+    showBanner('error', 'Connection problem', "We couldn't reach the server. Your update hasn't been posted — please check your connection and try again.");
+  });
+
+  renderAll();
+</script>
+
+<div style="text-align:center; margin:30px 0;">
+    <a href="sam.html" class="back-btn">← Back to Home</a>
+</div>
+</body>
+</html>

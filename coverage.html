@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Caring Hearts</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" type="image/png" sizes="48x48" href="img1-removebg-preview.png">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow-x: hidden; }
+
+    .news-hero {
+      width: 100%;
+      margin-top: 10px;        
+    }
+
+    .news-hero img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      object-position: center 30%;  
+      display: block;
+    }
+
+    .news-content {
+      padding: 60px 80px;
+      text-align: center;
+    }
+
+    .news-content h2 {
+      font-size: 2rem;
+      color: #0a1628;
+      margin-bottom: 20px;
+    }
+
+    .news-content p {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .read-more-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #0077b6;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #0077b6;
+      text-decoration: none;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+
+<nav class="navbar">
+  <div class="nav-logo">
+    <img src="img1-removebg-preview.png" alt="Logo" class="logo-img">
+    <span class="logo-text">Caring hands, healing hearts</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#"><span>About Us</span></a></li>
+    <li class="dropdown">
+      <a href="#">Services ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="#">Attendant</a></li>
+        <li><a href="#">Nursing</a></li>
+        <li><a href="#">Elderly Care</a></li>
+        <li><a href="#">Physiotherapist</a></li>
+        <li><a href="#">Baby Care</a></li>
+        <li><a href="#">Medical Equipment</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Blogs</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:08069048802" class="call-btn">📞 Call Us - 1800-123-4567</a>
+    <a href="#" class="book-btn">Book Now</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+</nav>
+
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">About Us</a>
+  <a href="#">Services</a>
+  <a href="#">Blogs</a>
+  <a href="#">Book Now</a>
+</div>
+
+
+<div class="news-hero">
+  <img src="news.jpg" alt="News Image">
+</div>
+
+
+<div class="news-content">
+  <h2>Latest News Coverage</h2>
+  <p>Stay updated with the latest news and articles related to elderly care, health tips, and more.</p>
+ 
+</div>
+
+<div class="news-grid">
+
+  <div class="news-grid-card">
+    <h3>Japan's home medical care HLM buys Caring Hearts in an all-cash deal.</h3>
+    <p class="news-date">Jan 2022</p>
+    <p>HLM and Caring Hearts will jointly work to scale and boost medical service offerings in India and expand operations to Thailand, Vietnam, and Indonesia.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>JUNE 2019 A special presentation complimentary with Forbes to Caring Hearts</h3>
+    <p class="news-date">June 2019</p>
+    <p>Forbes India Marquee, a marketing initiative, is a complimentary supplement for automation and the rise in health and wellness.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Home caregiving thrives but talent needs to keep pace</h3>
+    <p class="news-date">May 13, 2019</p>
+    <p>Caring Hearts is in a spree of market penetration as we have hired 3,000–5,000 caregiving staff in Mumbai and Delhi.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Mumbai-based healthcare start-up in talks with investors to raise funds</h3>
+    <p class="news-date">Jul 09, 2018</p>
+    <p>Caring Hearts operates in Mumbai and Delhi. It raised $350,000 from India Quotient in 2015 and $4 million from SAIF Partners in 2016.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Home healthcare startup Caring Hearts raises $10 million in Series B funding</h3>
+    <p class="news-date">Mar 2020</p>
+    <p>Caring Hearts raised $10 million in Series B funding to expand its home healthcare services across major Indian cities.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Caring Hearts expands services to Bangalore and Hyderabad</h3>
+    <p class="news-date">Feb 2021</p>
+    <p>Home healthcare platform Caring Hearts has expanded its operations to Bangalore and Hyderabad, bringing professional care to more cities.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>How Caring Hearts is changing the face of home healthcare in India</h3>
+    <p class="news-date">Sep 2019</p>
+    <p>Caring Hearts provides trained and verified caregivers, nurses and physiotherapists at home, changing how India approaches healthcare.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>India's elderly care market set to grow to $2.3 billion by 2025</h3>
+    <p class="news-date">Aug 2020</p>
+    <p>With an aging population, India's elderly care market is growing rapidly, creating huge demand for professional home healthcare services.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Caring Hearts partners with leading hospitals for post-surgery home care</h3>
+    <p class="news-date">Nov 2019</p>
+    <p>Caring Hearts has partnered with Apollo, Fortis and other major hospitals to provide seamless post-surgery home care to patients.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Physiotherapy at home — the next big thing in Indian healthcare</h3>
+    <p class="news-date">Apr 2021</p>
+    <p>Home physiotherapy services are growing in India, with companies like Caring Hearts leading the charge in bringing expert care to doorsteps.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Caring Hearts launches 24/7 nursing care services across Delhi-NCR</h3>
+    <p class="news-date">Dec 2020</p>
+    <p>Caring Hearts has launched round-the-clock nursing care services in Delhi-NCR, providing patients access to certified nurses at any time.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Why more Indians are choosing home healthcare over hospitals</h3>
+    <p class="news-date">Jul 2021</p>
+    <p>Post-pandemic, more Indians are opting for home healthcare services, citing comfort, safety, and cost-effectiveness as key reasons.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Caring Hearts introduces AI-based caregiver matching system</h3>
+    <p class="news-date">Oct 2021</p>
+    <p>Caring Hearts has launched an AI-based system that matches patients with the most suitable caregivers based on their specific needs and location.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Baby care at home — new parents turn to professional nannies</h3>
+    <p class="news-date">May 2022</p>
+    <p>New parents across Mumbai and Delhi are increasingly hiring professional nannies and baby care experts through platforms like Caring Hearts.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Caring Hearts wins best home healthcare startup award 2021</h3>
+    <p class="news-date">Jan 2022</p>
+    <p>Caring Hearts was awarded the Best Home Healthcare Startup of 2021 at the India Healthcare Summit for its innovative approach to patient care.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Demand for elderly caregivers surges post COVID-19 pandemic</h3>
+    <p class="news-date">Jun 2021</p>
+    <p>The COVID-19 pandemic has led to a massive surge in demand for trained elderly caregivers as families seek safe care for senior members.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Caring Hearts raises Series C funding to expand pan-India presence</h3>
+    <p class="news-date">Mar 2022</p>
+    <p>Caring Hearts has secured Series C funding to expand its services to 20 new cities across India, making home healthcare accessible to all.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Home healthcare — bridging the gap between hospitals and patients</h3>
+    <p class="news-date">Sep 2022</p>
+    <p>Home healthcare companies are bridging the critical gap between hospital discharge and full recovery by providing expert care at home.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>Caring Hearts introduces dementia and Alzheimer's care at home</h3>
+    <p class="news-date">Nov 2022</p>
+    <p>Caring Hearts has launched specialized dementia and Alzheimer's care services, training caregivers to handle complex neurological conditions.</p>
+  </div>
+
+  <div class="news-grid-card">
+    <h3>The future of healthcare is at home — industry experts weigh in</h3>
+    <p class="news-date">Jan 2023</p>
+    <p>Industry experts predict that home healthcare will become the primary mode of patient care in India within the next decade, driven by technology and demand.</p>
+  </div>
+</div>
+  <div class="back-home-container">
+      <a href="sam.html" class="back-home">← Back to Home</a>
+    </div>
+</div>
+<script src="web.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Caring Hearts</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow-x: hidden; }
+
+    .news-hero {
+      width: 100%;
+      margin-top: 10px;        
+    }
+
+    .news-hero img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      object-position: center 30%;  
+      display: block;
+    }
+
+    .news-content {
+      padding: 60px 80px;
+      text-align: center;
+    }
+
+    .news-content h2 {
+      font-size: 2rem;
+      color: #0a1628;
+      margin-bottom: 20px;
+    }
+
+    .news-content p {
+      font-size: 16px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .read-more-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: #0077b6;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #0077b6;
+      text-decoration: none;
+      font-size: 16px;
+    }
+  </style>
+</head>
+

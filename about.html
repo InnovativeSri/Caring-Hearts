@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="icon" type="image/png" sizes="48x48" href="img1-removebg-preview.png">
+<style>
+  :root{
+    --purple:#a3a0f0;
+    --purple-light:#c7c5f7;
+    --ink:#1c1c1c;
+    --muted:#5c6470;
+    --red:#c0152f;
+    --amber:#e8a33d;
+    --card-bg:#f7f7fb;
+    --border:#e4e4ee;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Georgia', 'Times New Roman', serif;
+    color:var(--ink);
+    background:#fff;
+    line-height:1.6;
+  }
+
+  .topbar{
+    background:linear-gradient(135deg, var(--purple-light), var(--purple));
+    padding:22px 60px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-radius:0 0 40px 40px;
+  }
+  .topbar .brand{
+    font-style:italic;
+    font-size:15px;
+    color:#2a2a3a;
+  }
+  .topbar a.back{
+    text-decoration:none;
+    color:#2a2a3a;
+    font-weight:bold;
+    font-family:Arial, sans-serif;
+    font-size:14px;
+    border:1px solid #2a2a3a;
+    padding:8px 18px;
+    border-radius:20px;
+    transition:background .2s ease;
+  }
+  .topbar a.back:hover{ background:rgba(255,255,255,0.4); }
+
+  .hero{
+    max-width:1000px;
+    margin:70px auto 40px;
+    padding:0 30px;
+    text-align:center;
+  }
+  .hero .eyebrow{
+    font-family:Arial, sans-serif;
+    letter-spacing:3px;
+    font-size:12px;
+    color:var(--amber);
+    font-weight:bold;
+    margin-bottom:14px;
+  }
+  .hero h1{
+    font-size:46px;
+    line-height:1.2;
+  }
+  .hero h1 span{ color:var(--red); }
+  .hero p{
+    max-width:640px;
+    margin:20px auto 0;
+    color:var(--muted);
+    font-size:17px;
+    font-family:Arial, sans-serif;
+  }
+
+  .story{
+    max-width:1000px;
+    margin:60px auto;
+    padding:0 30px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+  }
+  .story img{
+    width:100%;
+    border-radius:16px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+  }
+  .story h2{
+    font-size:30px;
+    margin-bottom:16px;
+  }
+  .story p{
+    color:var(--muted);
+    font-family:Arial, sans-serif;
+    font-size:15.5px;
+    margin-bottom:14px;
+  }
+
+  @media (max-width:800px){
+    .story{ grid-template-columns:1fr; }
+    .hero h1{ font-size:32px; }
+    .topbar{ padding:18px 24px; }
+  }
+
+  .values{
+    background:var(--card-bg);
+    padding:70px 30px;
+    margin-top:40px;
+  }
+  .values h2{
+    text-align:center;
+    font-size:30px;
+    margin-bottom:40px;
+  }
+  .values-grid{
+    max-width:1000px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:30px;
+  }
+  .value-card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:30px 24px;
+    text-align:center;
+  }
+  .value-card i{
+    font-size:26px;
+    color:var(--amber);
+    margin-bottom:14px;
+  }
+  .value-card h3{
+    font-size:18px;
+    margin-bottom:10px;
+  }
+  .value-card p{
+    font-family:Arial, sans-serif;
+    color:var(--muted);
+    font-size:14px;
+  }
+  @media (max-width:800px){
+    .values-grid{ grid-template-columns:1fr; }
+  }
+
+  .stats{
+    max-width:1000px;
+    margin:70px auto;
+    padding:0 30px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:20px;
+    text-align:center;
+  }
+  .stats .num{
+    font-size:38px;
+    font-weight:bold;
+    color:var(--red);
+  }
+  .stats .label{
+    font-family:Arial, sans-serif;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:6px;
+  }
+  @media (max-width:800px){
+    .stats{ grid-template-columns:1fr 1fr; }
+  }
+
+  footer{
+    text-align:center;
+    padding:40px 20px;
+    font-family:Arial, sans-serif;
+    color:var(--muted);
+    font-size:13px;
+    border-top:1px solid var(--border);
+    margin-top:60px;
+  }
+  footer a{ color:var(--red); text-decoration:none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">Caring hands, healing hearts</span>
+  <a href="sam.html" class="back">← Back to Home</a>
+</div>
+
+<section class="hero">
+  <div class="eyebrow">OUR STORY</div>
+  <h1>Care that feels like <span>family</span></h1>
+  <p>Caring Hearts began with one simple belief — every person deserves to heal, age, and recover in the comfort of their own home, surrounded by people who genuinely care.</p>
+</section>
+
+<section class="story">
+  <img src="img3.jpg" alt="Caregiver with elderly patient">
+  <div>
+    <h2>Why we started</h2>
+    <p>Too many families struggle to find caregivers they can trust. We built Caring Hearts to close that gap — connecting verified, trained professionals with families who need reliable home healthcare in Mumbai and Delhi.</p>
+    <p>Every caregiver on our platform is background-checked, medically trained, and matched to your specific needs, whether that's elderly care, nursing, physiotherapy, or baby care.</p>
+  </div>
+</section>
+
+<section class="values">
+  <h2>What we stand for</h2>
+  <div class="values-grid">
+    <div class="value-card">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <h3>Compassion First</h3>
+      <p>Every caregiver is trained to treat patients with dignity, patience, and genuine warmth.</p>
+    </div>
+    <div class="value-card">
+      <i class="fa-solid fa-shield-halved"></i>
+      <h3>Verified & Trusted</h3>
+      <p>100% background-verified caregivers, so your family's safety is never a question.</p>
+    </div>
+    <div class="value-card">
+      <i class="fa-solid fa-clock"></i>
+      <h3>Always Available</h3>
+      <p>Round-the-clock support and a dedicated care manager for every family we serve.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div>
+    <div class="num">2000+</div>
+    <div class="label">Verified Caregivers</div>
+  </div>
+  <div>
+    <div class="num">1,641</div>
+    <div class="label">Google Reviews</div>
+  </div>
+  <div>
+    <div class="num">4.1/5</div>
+    <div class="label">Average Rating</div>
+  </div>
+  <div>
+    <div class="num">2</div>
+    <div class="label">Cities Served</div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Caring Hearts. All Rights Reserved | <a href="sam.html">Back to Home</a>
+</footer>
+
+</body>
+</html>

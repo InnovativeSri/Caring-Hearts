@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blogs </title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="icon" type="image/png" sizes="48x48" href="img1-removebg-preview.png">
+<style>
+  :root{
+    --purple:#a3a0f0;
+    --purple-light:#c7c5f7;
+    --ink:#1c1c1c;
+    --muted:#5c6470;
+    --red:#c0152f;
+    --amber:#e8a33d;
+    --card-bg:#f7f7fb;
+    --border:#e4e4ee;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Georgia', 'Times New Roman', serif;
+    color:var(--ink);
+    background:#fff;
+    line-height:1.6;
+  }
+
+  .topbar{
+    background:linear-gradient(135deg, var(--purple-light), var(--purple));
+    padding:22px 60px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-radius:0 0 40px 40px;
+  }
+  .topbar .brand{
+    font-style:italic;
+    font-size:15px;
+    color:#2a2a3a;
+  }
+  .topbar a.back{
+    text-decoration:none;
+    color:#2a2a3a;
+    font-weight:bold;
+    font-family:Arial, sans-serif;
+    font-size:14px;
+    border:1px solid #2a2a3a;
+    padding:8px 18px;
+    border-radius:20px;
+    transition:background .2s ease;
+  }
+  .topbar a.back:hover{ background:rgba(255,255,255,0.4); }
+
+  .hero{
+    max-width:900px;
+    margin:60px auto 40px;
+    padding:0 30px;
+    text-align:center;
+  }
+  .hero .eyebrow{
+    font-family:Arial, sans-serif;
+    letter-spacing:3px;
+    font-size:12px;
+    color:var(--amber);
+    font-weight:bold;
+    margin-bottom:14px;
+  }
+  .hero h1{ font-size:42px; }
+  .hero p{
+    max-width:600px;
+    margin:18px auto 0;
+    color:var(--muted);
+    font-family:Arial, sans-serif;
+    font-size:16px;
+  }
+
+  .blog-grid{
+    max-width:1100px;
+    margin:50px auto 80px;
+    padding:0 30px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:30px;
+  }
+  .blog-card{
+    background:var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+    cursor:pointer;
+  }
+  .blog-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 30px rgba(0,0,0,0.1);
+  }
+  .blog-card .thumb{
+    height:170px;
+    background-size:cover;
+    background-position:center;
+  }
+  .blog-card .content{
+    padding:22px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .blog-card .tag{
+    font-family:Arial, sans-serif;
+    font-size:11px;
+    letter-spacing:1px;
+    color:var(--amber);
+    font-weight:bold;
+    margin-bottom:10px;
+  }
+  .blog-card h3{
+    font-size:19px;
+    margin-bottom:10px;
+    line-height:1.3;
+  }
+  .blog-card p{
+    font-family:Arial, sans-serif;
+    color:var(--muted);
+    font-size:14px;
+    flex:1;
+  }
+  .blog-card .meta{
+    font-family:Arial, sans-serif;
+    font-size:12px;
+    color:#9098a4;
+    margin-top:16px;
+    display:flex;
+    justify-content:space-between;
+  }
+  @media (max-width:900px){
+    .blog-grid{ grid-template-columns:1fr; }
+    .hero h1{ font-size:30px; }
+    .topbar{ padding:18px 24px; }
+  }
+
+  footer{
+    text-align:center;
+    padding:40px 20px;
+    font-family:Arial, sans-serif;
+    color:var(--muted);
+    font-size:13px;
+    border-top:1px solid var(--border);
+  }
+  footer a{ color:var(--red); text-decoration:none; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">Caring hands, healing hearts</span>
+  <a href="sam.html" class="back">← Back to Home</a>
+</div>
+
+<section class="hero">
+  <div class="eyebrow">CARING HEARTS BLOG</div>
+  <h1>Guides for better home care</h1>
+  <p>Practical advice on elderly care, nursing, recovery, and everyday wellbeing — written for families navigating home healthcare.</p>
+</section>
+
+<div class="blog-grid">
+
+  <div class="blog-card">
+    <div class="thumb" style="background-image:url('img3.jpg');"></div>
+    <div class="content">
+      <div class="tag">ELDERLY CARE</div>
+      <h3>5 Signs Your Elderly Parent May Need a Caregiver</h3>
+      <p>Missed medications, unexplained bruises, or a messier-than-usual home can all be early signs it's time to bring in professional support.</p>
+      <div class="meta">
+        <span>6 min read</span>
+        <span>Aug 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-card">
+    <div class="thumb" style="background-image:url('img4.jpg');"></div>
+    <div class="content">
+      <div class="tag">NURSING</div>
+      <h3>Home Nursing vs Hospital Stay: What's Right After Surgery?</h3>
+      <p>For many post-surgery patients, recovering at home with a trained nurse leads to faster healing and fewer complications than an extended hospital stay.</p>
+      <div class="meta">
+        <span>5 min read</span>
+        <span>Jul 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-card">
+    <div class="thumb" style="background-image:url('img5.jpg');"></div>
+    <div class="content">
+      <div class="tag">PHYSIOTHERAPY</div>
+      <h3>Why Physiotherapy at Home Speeds Up Recovery</h3>
+      <p>Familiar surroundings, personalized attention, and consistent daily sessions make home-based physiotherapy especially effective for stroke and injury recovery.</p>
+      <div class="meta">
+        <span>4 min read</span>
+        <span>Jul 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-card">
+    <div class="thumb" style="background-image:url('img6.jpg');"></div>
+    <div class="content">
+      <div class="tag">BABY CARE</div>
+      <h3>Choosing the Right Nanny: A Checklist for New Parents</h3>
+      <p>From background verification to first-aid training, here's what every parent should check before hiring a baby caregiver.</p>
+      <div class="meta">
+        <span>5 min read</span>
+        <span>Jun 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-card">
+    <div class="thumb" style="background-image:url('img2.jpg');"></div>
+    <div class="content">
+      <div class="tag">WELLNESS</div>
+      <h3>Managing Dementia Care at Home: A Family Guide</h3>
+      <p>Creating a safe routine, reducing confusion, and knowing when to bring in a trained caregiver — practical steps for families supporting a loved one with dementia.</p>
+      <div class="meta">
+        <span>7 min read</span>
+        <span>Jun 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="blog-card">
+    <div class="thumb" style="background-image:url('grp.jpg');"></div>
+    <div class="content">
+      <div class="tag">CAREGIVER TIPS</div>
+      <h3>How We Verify Every Caregiver on Caring Hearts</h3>
+      <p>A look inside our 3-step screening process — court and criminal verification, medical training, and a final in-person interview.</p>
+      <div class="meta">
+        <span>3 min read</span>
+        <span>May 2026</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Caring Hearts. All Rights Reserved | <a href="sam.html">Back to Home</a>
+</footer>
+
+</body>
+</html>

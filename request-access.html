@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Access | Caring Hearts</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="img1-removebg-preview.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0d1524;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .box {
+            width: 100%;
+            max-width: 400px;
+            background: #172235;
+            padding: 35px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #9aa6b8;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #9aa6b8;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-bottom: 1px solid #526078;
+            background: transparent;
+            color: white;
+            outline: none;
+            margin-bottom: 18px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #e8a33d;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #4fb4a8;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Request Access</h1>
+
+    <p>
+        Fill in your details and our team will review your access request.
+    </p>
+
+    <form onsubmit="requestAccess(event)">
+
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Your name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="98765 43210" required>
+
+        <button type="submit">REQUEST ACCESS</button>
+
+    </form>
+
+    <a href="sam.html" class="back">← Back to Login</a>
+
+</div>
+
+<script>
+function requestAccess(event) {
+    event.preventDefault();
+
+    alert("Access request submitted successfully!");
+
+}
+</script>
+
+</body>
+</html>
